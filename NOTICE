@@ -1,0 +1,10 @@
+forex-mt5-bot
+Copyright Piotr (pitkaw5-design) and contributors.
+
+This project consolidates code originally developed in the public
+repository https://github.com/pitkaw5-design/turbotrading
+(pull requests #1, #2 and #3, authored with Copilot assistance),
+licensed under the Apache License 2.0 (see LICENSE).
+
+Architecture inspired by AlphaCrafter (Miner/Screener/Trader roles);
+no AlphaCrafter code was copied.

@@ -1,0 +1,35 @@
+# Konfiguracja bota Forex/MT5. Sekrety wyłącznie w zmiennych środowiskowych.
+
+[bot]
+instruments = ["EURUSD", "GBPUSD", "USDJPY", "USDCHF", "USDCAD", "AUDUSD", "NZDUSD", "XAUUSD", "BTCUSD"]
+timeframes = ["M1", "M5", "M15", "M30", "H1", "D1"]
+calendar_url = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+journal_path = "logs/decisions.jsonl"
+registry_path = "logs/executed_signals.json"
+
+[costs]
+# QUO Markets RAW: prowizja 3 USD/stronę/lot. Spread typowy mierz w MT5
+# w sesji londyńskiej; ofertowe "od 0,1 pipsa" to nie typowy spread.
+commission_per_side_per_lot = 3.0
+slippage_pips = 0.2
+max_cost_pct_of_tp1 = 15.0
+
+[trader]
+# Baza do dalszej walidacji przyjęta 2026-12-19: SL = 1,5 x ATR(M30/H1),
+# ograniczony do 8-120 pipsów; TP1 = 1R (połowa + breakeven), TP2 = 2R.
+# Screening: szerszy SL zmniejsza stratę, ale NIE daje wykazanej przewagi.
+sl_atr_multiplier = 1.5
+
+[risk]
+max_risk_per_trade_pct = 0.5
+max_open_trades = 3
+max_daily_loss_pct = 2.0
+max_total_drawdown_pct = 10.0
+max_positions_per_currency = 2
+# Limity częstotliwości (ta sama baza walidacyjna): ponowne wejście na
+# symbol najwcześniej 4h po zamknięciu poprzedniej transakcji na nim
+# oraz maks. 3 przyjęte nowe transakcje dziennie (dzień warszawski).
+cooldown_hours = 4.0
+max_new_trades_per_day = 3
+kill_switch = false
+kill_file = "KILL"
